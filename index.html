@@ -1,14 +1,120 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/images/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link href="/src/style.css" rel="stylesheet" />
-    <title>Vite App</title>
-  </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="/src/app.js"></script>
-  </body>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CleanEase - บริการซักรีดครบครัน</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#fafaff',
+                        foreground: '#0a0a0a',
+                        card: '#ffffff',
+                        'card-foreground': '#0a0a0a',
+                        primary: '#6366f1',
+                        'primary-foreground': '#ffffff',
+                        secondary: '#f1f5f9',
+                        'secondary-foreground': '#475569',
+                        muted: '#f8fafc',
+                        'muted-foreground': '#64748b',
+                        accent: '#e0e7ff',
+                        'accent-foreground': '#3730a3',
+                        destructive: '#ef4444',
+                        'destructive-foreground': '#ffffff',
+                        border: '#e2e8f0',
+                        input: '#ffffff',
+                        ring: '#6366f1'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom CSS -->
+    <style>
+        /* เพิ่ม custom CSS สำหรับ animations และ transitions */
+        .fade-in {
+            animation: fadeIn 0.3s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .slide-in {
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(0); }
+        }
+        
+        .scale-hover {
+            transition: transform 0.2s ease;
+        }
+        
+        .scale-hover:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #6366f1;
+            border-radius: 3px;
+        }
+        
+        /* Typography */
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            font-size: 14px;
+        }
+        
+        h1 { font-size: 1.5rem; font-weight: 500; line-height: 1.5; }
+        h2 { font-size: 1.25rem; font-weight: 500; line-height: 1.5; }
+        h3 { font-size: 1.125rem; font-weight: 500; line-height: 1.5; }
+        h4 { font-size: 1rem; font-weight: 500; line-height: 1.5; }
+        p { font-size: 1rem; font-weight: 400; line-height: 1.5; }
+        button { font-size: 1rem; font-weight: 500; line-height: 1.5; }
+        input { font-size: 1rem; font-weight: 400; line-height: 1.5; }
+    </style>
+</head>
+<body class="min-h-screen bg-background text-foreground">
+    <!-- Navigation -->
+    <nav id="navigation" class="bg-card border-b border-border">
+        <!-- Navigation จะถูกแทรกโดย JavaScript -->
+    </nav>
+    
+    <!-- Main Content -->
+    <main id="main-content" class="flex-1">
+        <!-- Content จะถูกแทรกโดย JavaScript -->
+    </main>
+    
+    <!-- Loading indicator -->
+    <div id="loading" class="fixed inset-0 bg-background/80 flex items-center justify-center z-50 hidden">
+        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+    </div>
+    
+    <!-- Toast notifications -->
+    <div id="toast-container" class="fixed bottom-4 right-4 z-50 space-y-2">
+        <!-- Toast messages จะถูกแทรกที่นี่ -->
+    </div>
+    
+    <!-- Import JavaScript modules -->
+    <script type="module" src="./src/app.js"></script>
+</body>
 </html>
